@@ -248,7 +248,6 @@ def run_kafka(world, rate, bootstrap, topic):
         prod.close()
         print(f"[kafka] arret, {sent} evenements envoyes")
 
-
 def main():
     p = argparse.ArgumentParser(description="Generateur de transactions SahlPay")
     p.add_argument("--mode", choices=["file", "kafka"], required=True)
@@ -266,10 +265,16 @@ def main():
 
     if a.gen_merchants or not Path(a.merchants).exists():
         generate_merchants(a.merchants)
-    world = World(a.merchants, a.seed)
+
+    world = World(a.merchants, a.seed)   # acteurs et fraudes : toujours identiques (graine fixe)
+
     if a.mode == "file":
         run_file(world, a.n, a.out, a.days)
     else:
+        # chaque lancement produit des tx_id et un flux differents (utile apres un redemarrage),
+        # sans changer les acteurs ni la verite terrain des fraudes
+        world.rnd.seed(time.time_ns())
+        world.tx_counter = (int(time.time()) % 80_000) * 1000 + 10_000_000
         run_kafka(world, a.rate, a.bootstrap, a.topic)
 
 
