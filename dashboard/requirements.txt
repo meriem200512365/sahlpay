@@ -1,0 +1,8 @@
+streamlit>=1.37
+pandas
+pyarrow
+deltalake>=1.0,<2
+plotly
+networkx
+matplotlib
+kafka-python
