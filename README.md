@@ -15,11 +15,11 @@ producer.py → Kafka → Spark Structured Streaming → MinIO (Bronze → Silve
 | Partie | Contenu | Statut |
 |---|---|---|
 | 1 | Cluster Docker, SparkSession | ✅ |
-| 2 | Batch SparkCore (RDD) | ⏳ |
-| 3 | Spark SQL et DataFrames | ⏳ |
-| 4 | Structured Streaming depuis Kafka | ⏳ |
-| 5 | Pipeline de production (Silver, Gold Delta) | ⏳ |
-| 6 | GraphX et GraphFrames | ⏳ |
+| 2 | Batch SparkCore (RDD) | ✅ |
+| 3 | Spark SQL et DataFrames | ✅ |
+| 4 | Structured Streaming depuis Kafka | ✅ |
+| 5 | Pipeline de production (Silver, Gold Delta) | ✅ |
+| 6 | GraphX et GraphFrames | ✅ |
 
 ## Prérequis
 - Docker Desktop (WSL2 sous Windows) avec au moins 8 Go de RAM alloués
